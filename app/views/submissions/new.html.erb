@@ -1,0 +1,70 @@
+<div class="minute-money-app">
+  <div class="header">
+    <h1 class="brand">Minute Money<sup style="font-size: 0.5em; vertical-align: super;">®</sup></h1>
+    <p class="subtitle">Gmail Submissions</p>
+  </div>
+
+  <div class="main-panel">
+    <div class="team-communication">
+      <h2>Team Communication</h2>
+      <p class="instruction">Submit your emails on daily basis for Sales Team review</p>
+      
+      <%= form_with model: @submission, local: true, class: "submission-form" do |form| %>
+        <div class="form-group">
+          <%= form.label :email_content, "Emails & Account Details", class: "form-label" %>
+          <%= form.text_area :email_content, class: "form-textarea", 
+              placeholder: "abc@gmail.com
+                            abc@gmail.com
+                            abc@gmail.com
+                                  .
+                                  .                            
+                                  .                                             
+                            Enter as much you made!                               
+                                          
+                            ACCOUNT NAME:             
+                            BANK NAME(JAZZCASH / EASY-PAISA) 
+                            ACCOUNT NUMBER:", 
+              maxlength: 7000, rows: 15, required: true %>
+          <div class="character-limit">
+            <i class="clock-icon">🕐</i>
+            <span>Limited to 7000 characters</span>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <%= form.submit "Send to Management", class: "submit-button" %>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="how-it-works">
+      <h3>
+        <i class="info-icon">ℹ️</i>
+        How it works:
+      </h3>
+      <ul>
+        <li>After submission wait for 24-48 hours for pay!!!</li> 
+        <li>Paste all emails in one go with your acc details</li>
+        <li>Click "Send to Management" to forward to your manager</li>
+        <li>Get instant confirmation when delivered</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="https://whatsapp.com/channel/0029VaeN8JM17Emq9v94IQ3O" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; text-decoration: none; color: #25D366; font-weight: bold; font-size: 18px;">
+    <span style="font-size: 22px; margin-right: 8px;">🟢</span>
+    Join our WhatsApp Channel
+  </a>
+</div>
+
+<div style="text-align: center; margin-top: 18px; color: black; font-size: 14px;">
+  &copy; <%= Time.current.year %> Minute Money®. All rights reserved. |
+  <a href="/privacy" style="color: black; text-decoration: underline;">Privacy Policy</a> |
+  <a href="/terms" style="color: black; text-decoration: underline;">Terms of Service</a>
+</div>
+
+
+</footer>

@@ -1,0 +1,54 @@
+<div class="minute-money-app">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <span class="dollar-sign">$</span>
+      </div>
+      <h1 class="brand">Minute Money®</h1>
+    </div>
+    <p class="subtitle">Gmail Submissions</p>
+  </div>
+
+  <% if notice %>
+    <div class="alert alert-success">
+      <%= notice %>
+    </div>
+  <% end %>
+
+  <div class="main-panel">
+    <div class="submissions-list">
+      <h2>Recent Submissions</h2>
+      
+      <% if @submissions.any? %>
+        <div class="submissions-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference ID</th>
+                <th>Email</th>
+                <th>Content Preview</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @submissions.each do |submission| %>
+                <tr>
+                  <td><%= submission.reference_id %></td>
+                  <td><%= submission.email_address %></td>
+                  <td><%= truncate(submission.email_content, length: 100) %></td>
+                  <td><%= submission.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="no-submissions">No submissions yet.</p>
+      <% end %>
+      
+      <div class="actions">
+        <%= link_to "Submit New Email", new_submission_path, class: "submit-button" %>
+      </div>
+    </div>
+  </div>
+</div>
