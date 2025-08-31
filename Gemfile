@@ -44,7 +44,7 @@ gem "thruster", require: false
 gem "google_drive", "~> 3.0.7"
 
 # HTTP requests
-gem "httparty", "~> 0.21.0"
+gem "httparty", "~> 0.23.1"
 gem "csv", "~> 3.3.5"
 
 group :development, :test do
