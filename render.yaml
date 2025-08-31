@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: minute-money
+    runtime: ruby
+    plan: free
+    buildCommand: ./bin/render-build.sh
+    startCommand: ./bin/rails server
+    envVars:
+      - key: RAILS_MASTER_KEY
+        sync: false            # set in dashboard if you use Rails credentials
+      - key: WEB_CONCURRENCY
+        value: 2               # safe default on small/free instances
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"          # serve precompiled assets
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"          # stream logs to dashboard
+
+databases:
+  - name: minute-money-db
+    plan: free
+    databaseName: minute_money_production
+    user: minute_money_user
